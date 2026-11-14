@@ -49,7 +49,7 @@ class SwitchAccountAssets:
 	# 登录界面 用户中心(区别于游戏内用户中心) 账户名 
 	O_SA_LOGIN_FORM_USER_CENTER_ACCOUNT = RuleOcr(roi=(290,185,290,50), area=(290,185,290,50), mode="SINGLE", method="Default", keyword="", name="sa_login_form_user_center_account")
 	# 判断是否在 选择服务器 界面的文本特质 
-	O_SA_CHECK_SELECT_SVR = RuleOcr(roi=(252,145,97,32), area=(248,141,102,38), mode="Single", method="Default", keyword="有角色", name="sa_check_select_svr")
+	O_SA_CHECK_SELECT_SVR = RuleOcr(roi=(231,145,102,32), area=(231,141,103,38), mode="Single", method="Default", keyword="已有角色", name="sa_check_select_svr")
 
 
 	# Swipe Rule Assets
@@ -57,13 +57,13 @@ class SwitchAccountAssets:
 	S_SA_SVR_SWIPE_LEFT = RuleSwipe(roi_front=(730,460,30,21), roi_back=(470,410,26,21), mode="default", name="sa_svr_swipe_left")
 	# 登录界面 账号列表的手指向上滑动 
 	S_SA_ACCOUNT_LIST_UP = RuleSwipe(roi_front=(600,520,30,20), roi_back=(750,270,30,20), mode="default", name="sa_account_list_up")
-	# 登录界面 角色列表的手指向上短距离滑动
+	# 登录界面 角色列表的手指向上短距离滑动 
 	S_SA_CHARACTER_LIST_UP = RuleSwipe(roi_front=(600,520,30,20), roi_back=(690,370,30,20), mode="default", name="sa_character_list_up")
 
 
 	# Image Rule Assets
 	# 用于判断是否在登录界面的 
-	I_CHECK_LOGIN_FORM = RuleImage(roi_front=(178,572,53,60), roi_back=(1,547,241,105), threshold=0.8, method="Template matching", file="./tasks/Component/SwitchAccount/res/check_login_form.png")
+	I_CHECK_LOGIN_FORM = RuleImage(roi_front=(15,569,50,46), roi_back=(1,547,241,105), threshold=0.8, method="Template matching", file="./tasks/Component/SwitchAccount/res/check_login_form.png")
 	# 游戏内-点击头像弹出的设置界面-左侧-用户中心按钮 
 	I_SA_USER_CENTER = RuleImage(roi_front=(190,390,330,200), roi_back=(190,390,330,200), threshold=0.8, method="Template matching", file="./tasks/Component/SwitchAccount/res/sa_user_center.png")
 	# 游戏内-点击头像弹出的设置界面-顶部设置字样 
@@ -88,3 +88,4 @@ class SwitchAccountAssets:
 	I_SA_CHECK_SELECT_SVR_1 = RuleImage(roi_front=(213,133,181,60), roi_back=(210,128,185,68), threshold=0.8, method="Template matching", file="./tasks/Component/SwitchAccount/res/res_sa_check_select_svr_1.png")
 	# 判断是否在 选择服务器 界面的标志物 角色的服务器图标已经显示时 
 	I_SA_CHECK_SELECT_SVR_2 = RuleImage(roi_front=(209,131,184,64), roi_back=(207,127,187,70), threshold=0.8, method="Template matching", file="./tasks/Component/SwitchAccount/res/res_sa_check_select_svr_2.png")
+

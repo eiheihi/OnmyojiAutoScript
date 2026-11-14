@@ -114,14 +114,18 @@ class LoginAccount(BaseTask, SwitchAccountAssets):
         self.click(self.C_SA_LOGIN_FORM_CANCEL_SVR_SELECT)
         return False
 
-    def switch_character(self, characterName: str):
+    def switch_character(self, characterName: str, character_alias: str = ""):
         """
               需保证账号已登录 且处于登录界面
         @param characterName:
+        @param character_alias: 多个备用识别名称用#分隔，任一名称完整匹配即可。
         @return:
         @rtype:
         """
         logger.info("start switch_character")
+        character_names = tuple(dict.fromkeys(
+            name.strip() for name in (characterName, *character_alias.split('#')) if name.strip()
+        ))
         # 改成对比是否出现 已有角色 
         self.ui_click(self.C_SA_LOGIN_FORM_SWITCH_SVR_BTN, self.O_SA_CHECK_SELECT_SVR)
         # 展开底部角色列表,显示角色所属服务器
@@ -138,16 +142,14 @@ class LoginAccount(BaseTask, SwitchAccountAssets):
         while 1:
             self.screenshot()
             ocrRes = self.O_SA_SELECT_SVR_CHARACTER_LIST.detect_and_ocr(self.device.image)
-            # 去除角色等级数字
-            characterNameList = [
-                self._normalize_character_ocr_name(ocrResItem.ocr_text, characterName)
-                for ocrResItem in ocrRes
-            ]
+            # 保留原始OCR日志，匹配时对角色名和每个别名分别去除等级前缀。
+            characterNameList = [ocrResItem.ocr_text for ocrResItem in ocrRes]
             logger.info(characterNameList)
             ocrResBoxList = [ocrResItem.box for ocrResItem in ocrRes]
             for index, item in enumerate(characterNameList):
-                if item != characterName:
+                if not any(self._normalize_character_ocr_name(item, name) == name for name in character_names):
                     continue
+                logger.info("character %s matched OCR name %s", characterName, item)
                 tmp = self.O_SA_SELECT_SVR_CHARACTER_LIST
                 from copy import deepcopy
                 tmpClick = RuleClick(
@@ -355,7 +357,7 @@ class LoginAccount(BaseTask, SwitchAccountAssets):
                     continue
 
                 # 已登录 查找对应角色
-                if not isCharacterSelected and self.switch_character(accountInfo.character):
+                if not isCharacterSelected and self.switch_character(accountInfo.character, accountInfo.character_alias):
                     isCharacterSelected = True
                     continue
                 break

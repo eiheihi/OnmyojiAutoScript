@@ -13,6 +13,7 @@ class AccountInfo(BaseModel):
                 True            Android
     """
     character: str = Field(default="", description='character_help')
+    character_alias: str = Field(default="", description="character_alias_help")
     svr: str = Field(default="", description="svr_help")
     account: str = Field(default="", description="account_help")
     # 为防止ocr出错 暂定格式 字符串以#分割

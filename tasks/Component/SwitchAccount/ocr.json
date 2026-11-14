@@ -59,7 +59,7 @@
     "roiBack": "231,141,103,38",
     "mode": "Single",
     "method": "Default",
-    "keyword": "有角色",
+    "keyword": "已有角色",
     "description": "判断是否在 选择服务器 界面的文本特质"
   }
 ]
