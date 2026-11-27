@@ -11,8 +11,8 @@
   {
     "itemName": "wt_share",
     "imageName": "collect_wt_share.png",
-    "roiFront": "336,280,50,48",
-    "roiBack": "266,241,199,141",
+    "roiFront": "836,614,26,23",
+    "roiBack": "194,366,929,351",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "点击式神绘卷"
