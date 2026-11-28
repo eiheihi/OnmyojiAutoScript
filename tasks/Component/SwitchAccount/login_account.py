@@ -14,15 +14,19 @@ from tasks.base_task import BaseTask
 
 
 class LoginAccount(BaseTask, SwitchAccountAssets):
+    CHARACTER_NON_NAME_PREFIX = re.compile(r'^[^\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002fa1fA-Za-z0-9]+')
     CHARACTER_LEVEL_PREFIX = re.compile(r'^\s*\d{1,3}\s*[\(\[<（【《]?\s*')
     CHARACTER_MAX_SWIPES = 5
 
     @classmethod
     def _normalize_character_ocr_name(cls, ocr_text: str, character_name: str) -> str:
+        # 清理 OCR 名字开头的符号，保留名字中间和末尾的字符。
+        ocr_text = cls.CHARACTER_NON_NAME_PREFIX.sub('', ocr_text, count=1)
         if ocr_text == character_name:
             return ocr_text
 
         candidate = cls.CHARACTER_LEVEL_PREFIX.sub('', ocr_text, count=1).strip()
+        candidate = cls.CHARACTER_NON_NAME_PREFIX.sub('', candidate, count=1)
         if candidate == character_name:
             return candidate
 
