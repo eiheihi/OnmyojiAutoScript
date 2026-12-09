@@ -10,6 +10,7 @@ from module.atom.ocr import RuleOcr
 from module.logger import logger
 from tasks.Component.SwitchAccount.assets import SwitchAccountAssets
 from tasks.Component.SwitchAccount.switch_account_config import AccountInfo
+from tasks.Restart.assets import RestartAssets
 from tasks.base_task import BaseTask
 
 
@@ -130,7 +131,7 @@ class LoginAccount(BaseTask, SwitchAccountAssets):
         character_names = tuple(dict.fromkeys(
             name.strip() for name in (characterName, *character_alias.split('#')) if name.strip()
         ))
-        # 改成对比是否出现 已有角色 
+        # 改成对比是否出现 已有角色
         self.ui_click(self.C_SA_LOGIN_FORM_SWITCH_SVR_BTN, self.O_SA_CHECK_SELECT_SVR)
         # 展开底部角色列表,显示角色所属服务器
         self.screenshot()
@@ -208,7 +209,7 @@ class LoginAccount(BaseTask, SwitchAccountAssets):
                 return
             if self.appear_then_click(self.I_SA_SWITCH_ACCOUNT_BTN, interval=1.5):
                 continue
-            if self.appear(self.I_CHECK_LOGIN_FORM):
+            if self.appear(RestartAssets.I_LOGIN_16):
                 self.click(self.C_SA_LOGIN_FORM_USER_CENTER, 1.5)
                 continue
         return
@@ -291,7 +292,7 @@ class LoginAccount(BaseTask, SwitchAccountAssets):
         """
         self.screenshot()
         #
-        if not (self.appear(self.I_CHECK_LOGIN_FORM) or self.appear(self.I_SA_NETEASE_GAME_LOGO)):
+        if not (self.appear(RestartAssets.I_LOGIN_16) or self.appear(self.I_SA_NETEASE_GAME_LOGO)):
             logger.error("Unknown Page,%s %s Login Failed", accountInfo.character, accountInfo.svr)
             return False
 
